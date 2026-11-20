@@ -34,7 +34,7 @@ public:
         _registry.add(_p4, _spring5);
 
 		_p6 = new Particle(Vector3D(0, -15, 0), Vector3D(0, 0, 0), Vector3D(0, 0, 0), 10, 1, 0.0, Vector4(1, 1, 0, 1), 0.99, SPHERE);
-		_buoyancy = new BuoyancyForceGenerator(1, 1, 1000, new Particle(Vector3D(0, -20, 0), Vector3D(0, 0, 0), Vector3D(0, 0, 0), 1, 10, 0.0, Vector4(0, 0, 1, 1), 0.99, PLANE));
+		_buoyancy = new BuoyancyForceGenerator(3, 1, 1000, new Particle(Vector3D(0, -20, 0), Vector3D(0, 0, 0), Vector3D(0, 0, 0), 1, 10, 0.0, Vector4(0, 0, 1, 1), 0.99, PLANE), 10);
 		_registry.add(_p6, _buoyancy);
 		_registry.add(_p6, _gravityG);
     }
@@ -85,6 +85,7 @@ public:
     }
 
     void cleanup() override {
+        
     }
 
 private:

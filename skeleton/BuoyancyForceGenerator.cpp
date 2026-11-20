@@ -1,7 +1,7 @@
 #include "BuoyancyForceGenerator.h"
 
-BuoyancyForceGenerator::BuoyancyForceGenerator(float h, float V, float d, Particle* liquid_particle) :
-    _height(h), _volume(V), _liquid_density(d), _liquid_particle(liquid_particle) {}
+BuoyancyForceGenerator::BuoyancyForceGenerator(float h, float V, float d, Particle* liquid_particle, float damping) :
+    _height(h), _volume(V), _liquid_density(d), _liquid_particle(liquid_particle), _waterDamping(damping) {}
 
 
 void BuoyancyForceGenerator::updateForce(Particle* p, double dt) {
@@ -17,7 +17,7 @@ void BuoyancyForceGenerator::updateForce(Particle* p, double dt) {
     else 
         immersed = (h0 - h) / _height + 0.5;
 
-    f.y = _liquid_density * _volume * immersed;
+    f.y = _liquid_density * _volume * immersed - p->getVel().y * _waterDamping;
 
     p->addForce(f);
 }
