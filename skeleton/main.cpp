@@ -121,11 +121,12 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<SceneP2>("Escena3");
 	SceneManager::instance().registerScene<SceneP3>("Escena4");
 	SceneManager::instance().registerScene<SceneP4>("Escena5");
+	SceneManager::instance().registerScene<SceneP4>("Escena5");
 
 	SceneManager::instance().registerScene<SceneProyect>("EscenaP");
 	
 	// Cargar la escena inicial
-	SceneManager::instance().changeScene("Escena5");
+	//SceneManager::instance().changeScene("Escena0");
 	
 }
 
@@ -216,7 +217,7 @@ void keyPress(unsigned char key, const PxTransform& camera)
 	gEscenaP5.keyPress(key);	// ---------- PRACTICA 5 ---------- 
 	gEjerciciosP5.keyPress(key);
 
-	SceneManager::instance().keyPress(key, camera);
+	//SceneManager::instance().keyPress(key, camera);
 }
 
 void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)
