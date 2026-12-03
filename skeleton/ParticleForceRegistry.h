@@ -27,6 +27,15 @@ public:
 				r.fg->updateForce(r.b, dt);
 	}
 
+    void destroy() {
+        for (auto& r : registry)  
+            delete r.fg;
+        for (auto& r : bRegistry) 
+            delete r.fg;
+        registry.clear();
+        bRegistry.clear();
+    }
+
 private:
     struct Pair { Particle* p; ForceGenerator* fg; };
     std::vector<Pair> registry;

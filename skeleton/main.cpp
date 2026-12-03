@@ -214,10 +214,10 @@ void keyPress(unsigned char key, const PxTransform& camera)
 {
 	PX_UNUSED(camera);
 
-	gEscenaP5.keyPress(key);	// ---------- PRACTICA 5 ---------- 
-	gEjerciciosP5.keyPress(key);
+	//gEscenaP5.keyPress(key);	// ---------- PRACTICA 5 ---------- 
+	//gEjerciciosP5.keyPress(key);
 
-	//SceneManager::instance().keyPress(key, camera);
+	SceneManager::instance().keyPress(key, camera);
 }
 
 void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)
