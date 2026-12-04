@@ -33,7 +33,7 @@ public:
                     &seaTr[i],
                     Vector4(0.2f, 0.5f, 1.0f, 1.0f));
 
-                BuoyancyForceGenerator* _buoyancy = new BuoyancyForceGenerator(7, 1, 1000, seaTr[i].p, 10, cellSize / 2);
+                BuoyancyForceGenerator* _buoyancy = new BuoyancyForceGenerator(6, 2, 1000, seaTr[i].p, 10, cellSize / 2);
 				waves.push_back(_buoyancy);
                 _registry.add(boat, _buoyancy);
             }
