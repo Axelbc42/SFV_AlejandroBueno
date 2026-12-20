@@ -99,7 +99,7 @@ SolidoRigido* SistemaSolidoRigido::crearCajaDinamica(PxPhysics* physics, PxScene
 	PxShape* forma = CreateShape(PxBoxGeometry(mitades));
 	actor->attachShape(*forma);
 	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
-	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, false); // Si queremos usar la nuestra desactivar
+	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
 	scene->addActor(*actor);
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
