@@ -64,5 +64,5 @@ void ParticleSystem::update(double t) {
 void ParticleSystem::addBoat(Boat* p) {
 	boat = p;
 	for (auto& fg : generators)
-		registry.add(boat, fg.get());
+		registry.addBoat(boat, fg.get());
 }

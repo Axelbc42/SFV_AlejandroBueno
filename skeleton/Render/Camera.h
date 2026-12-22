@@ -44,6 +44,8 @@ public:
 	bool				handleKey(unsigned char key, int x, int y, float speed = 1.0f);
 	void				handleMotion(int x, int y);
 	void				handleAnalogMove(float x, float y);
+	void				setEye(const physx::PxVec3& e) { mEye = e; }
+	void				setDir(const physx::PxVec3& d) { mDir = d; }
 
 	physx::PxVec3		getEye()	const;
 	physx::PxVec3		getDir()	const;

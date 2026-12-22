@@ -26,13 +26,13 @@ public:
 	virtual void integrateEulerSI(double t);
 	void integrateVerlet(double t);
 
-	void addForce(const Vector3D& f) { force = force + f; }
-	float getMass() const { return mass; }
-	Vector3D getVel() const { return vel; }
-	bool isAlive() const { return alive; }
+	virtual void addForce(const Vector3D& f) { force = force + f; }
+	virtual float getMass() const { return mass; }
+	virtual Vector3D getVel() const { return vel; }
+	virtual Vector3D getPos() const { return Vector3D(pose.p.x, pose.p.y, pose.p.z); }
 
 	bool updateLife(double t);
-	Vector3D getPos() const { return Vector3D(pose.p.x, pose.p.y, pose.p.z); }
+	bool isAlive() const { return alive; }
 
 protected:
 	Vector3D vel;

@@ -5,6 +5,7 @@ class ParticleForceRegistry
 {
 public:
     void add(Particle* p, ForceGenerator* fg) { registry.push_back({ p, fg }); }
+    void addBoat(Boat* b, ForceGenerator* fg) { bRegistry.push_back({ b, fg }); }
 
     void remove(Particle* p, ForceGenerator* fg) {
         for (int i = 0; i < registry.size(); ) {

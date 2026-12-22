@@ -14,15 +14,21 @@ void WindGenerator::updateForce(Particle* p, double dt) {
 }
 
 void WindGenerator::updateForce(Boat* b, double dt) {
-    if (!active || !inside(b->getPos())) return;
+    if (!active || !inside(b->getPos())) 
+        return;
 
-    Vector3D fwd = b->getRotDir();
-    Vector3D vel = b->getVel();
+    Vector3D windVelocity = windAt(b->getPos());
+    Vector3D relativeWind = windVelocity - b->getVel();
 
-    Vector3D dv = windAt(b->getPos()) - vel;
-    float mod = (dv.x * dv.x + dv.y * dv.y + dv.z * dv.z);
+    Vector3D sailNormal = b->getSailNormal();
 
-    b->addForce(dv * k1 + dv * (k2 * mod));
+    float speed = sqrt(relativeWind.x * relativeWind.x + relativeWind.y * relativeWind.y + relativeWind.z * relativeWind.z);
+    float windSailDir = relativeWind.x * sailNormal.x + relativeWind.y * sailNormal.y + relativeWind.z * sailNormal.z;
+
+    // Fuerza perpendicular a la vela
+    Vector3D force = sailNormal * (windSailDir * speed * k2);
+
+    b->addForce(force);
 }
 
 bool WindGenerator::inside(const Vector3D& pPos) const {

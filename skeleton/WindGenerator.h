@@ -15,7 +15,7 @@ protected:
     bool inside(const Vector3D& pos) const;
 
     Vector3D wind;      // velocidad del viento
-    Vector3D pos;       // posiciond e la fuerza
+    Vector3D pos;       // posiciond de la fuerza
     float dist;         // distancia de la fuerza
     float k1, k2;       // Componente de rozamiento de las particulas
     bool active = true;
